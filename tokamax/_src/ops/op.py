@@ -37,6 +37,7 @@ from pydantic_core import core_schema as cs
 from tokamax._src import batching
 from tokamax._src import benchmarking
 from tokamax._src import config as config_lib
+from tokamax._src import contexts
 from tokamax._src import pydantic as pydantic_lib
 from tokamax._src import shape
 from tokamax._src import utils
@@ -425,7 +426,9 @@ _AUTOTUNING_CACHE: dict[Op, AutotuningCache] = {}  # pylint: disable=g-bare-gene
 AUTOTUNING_CACHE_OVERLAY_STACK: Final[
     contextvars.ContextVar[tuple[dict[Op, AutotuningCache], ...]]  # pylint: disable=g-bare-generic
 ] = contextvars.ContextVar("AUTOTUNING_CACHE_OVERLAY_STACK", default=())
-AUTOTUNING_CACHE_OVERLAY_JAX_CONFIG: Final[Any] = jax.make_user_context(())
+AUTOTUNING_CACHE_OVERLAY_JAX_CONFIG: Final[Any] = (
+    contexts.AUTOTUNING_CACHE_OVERLAY_JAX_CONFIG
+)
 
 
 @final
